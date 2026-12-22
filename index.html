@@ -1,215 +1,79 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ka">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="google-site-verification" content="whX79KfW4NhF-EyJHECxY2um8o2sezwDxsFFtRY5x2U">
-
-<title>GAMEXO — Gaming Site</title>
-<meta name="description" content="GAMEXO — ონლაინ გეიმინგ საიტი სხვადასხვა ბრაუზერული თამაშით.">
-<meta name="keywords" content="GAMEXO, gaming, browser games, Coreball, CS2 Upgrader, Rivals, X VS 0, Minecraft, PC Builder">
-<meta name="author" content="GAMEXO">
-<meta name="robots" content="index, follow">
-<meta property="og:title" content="GAMEXO — Gaming Site">
-<meta property="og:description" content="ითამაშე სხვადასხვა თამაში პირდაპირ ბრაუზერში — GAMEXO">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="GAMEXO">
-
-<style>
-*{box-sizing:border-box}
-html,body{
-  margin:0;
-  min-height:100%;
-  font-family:Arial,Helvetica,sans-serif;
-  background:radial-gradient(circle at top,#172b46 0,#07101d 48%,#03070d 100%);
-  color:white
-}
-body{
-  min-height:100vh;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  overflow:auto
-}
-.container{
-  width:min(1100px,92vw);
-  text-align:center;
-  padding:45px 20px
-}
-.logo{
-  font-size:clamp(42px,8vw,82px);
-  font-weight:1000;
-  letter-spacing:6px;
-  text-shadow:0 0 15px #48d9ff,0 0 45px #1687ff
-}
-.subtitle{
-  margin-top:10px;
-  color:#9db5c9;
-  font-size:18px
-}
-.games{
-  margin-top:45px;
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:22px
-}
-.game{
-  min-height:230px;
-  border:1px solid #ffffff18;
-  border-radius:24px;
-  padding:25px;
-  background:linear-gradient(145deg,#122238dd,#07111ddd);
-  box-shadow:0 20px 60px #0008,inset 0 1px #ffffff12;
-  transition:.25s;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between
-}
-.game:hover{
-  transform:translateY(-8px);
-  border-color:#4bdcff66;
-  box-shadow:0 25px 70px #000b,0 0 35px #159cff22
-}
-.icon{font-size:55px}
-.game h2{
-  margin:10px 0 6px;
-  font-size:25px
-}
-.game p{
-  color:#94a9bb;
-  font-size:14px
-}
-button{
-  width:100%;
-  border:0;
-  border-radius:13px;
-  padding:14px;
-  color:white;
-  font-size:16px;
-  font-weight:900;
-  cursor:pointer;
-  background:linear-gradient(90deg,#087cff,#00c6ff);
-  box-shadow:0 8px 25px #008cff33;
-  transition:.2s
-}
-button:hover{
-  transform:scale(1.03);
-  filter:brightness(1.12)
-}
-.footer{
-  margin-top:35px;
-  color:#536a7d;
-  font-size:12px
-}
-.creator-credit{
-  position:fixed;
-  right:12px;
-  bottom:10px;
-  z-index:99999;
-  color:rgba(255,255,255,.55);
-  font-family:Arial,Helvetica,sans-serif;
-  font-size:12px;
-  font-weight:700;
-  letter-spacing:1px;
-  pointer-events:none;
-  user-select:none
-}
-@media(max-width:800px){
-  .games{grid-template-columns:1fr}
-  .game{min-height:200px}
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>QuizLab — ონლაინ ქვიზები</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
 </head>
-
 <body>
-
-<div class="container">
-
-  <div class="logo">GAMEXO</div>
-  <div class="subtitle">აირჩიე თამაში და დაიწყე</div>
-
-  <div class="games">
-
-    <!-- COREBALL -->
-    <div class="game">
-      <div>
-        <div class="icon">⚫</div>
-        <h2>COREBALL</h2>
-        <p>ზუსტი სროლა, დონეები და რთული მექანიკა.</p>
-      </div>
-      <button onclick="location.href='./GAME.html'">PLAY COREBALL</button>
+<header class="top">
+  <a class="brand" href="#" onclick="showPage('home');return false"><span class="logo">Q</span> QuizLab</a>
+  <nav>
+    <button class="nav active" data-page="home">მთავარი</button>
+    <button class="nav" data-page="teacher">მასწავლებელი</button>
+    <button class="nav" data-page="student">ქვიზის თამაში</button>
+  </nav>
+</header>
+<main class="wrap">
+  <section id="home" class="page">
+    <div class="hero">
+      <div><span class="eyebrow">ონლაინ სასწავლო პლატფორმა</span><h1>ცოდნა თამაშად აქციე.</h1>
+      <p>შექმენი ქვიზები, გაუზიარე მოსწავლეებს და ნახე შედეგები.</p>
+      <div class="actions"><button class="primary" onclick="showPage('teacher')">მასწავლებლის სივრცე</button><button class="light" onclick="showPage('student')">ქვიზის თამაში</button></div></div>
+      <div class="heroicon">✦</div>
     </div>
+    <div class="heading"><h2>გამოქვეყნებული ქვიზები</h2><button class="light" onclick="loadQuizzes()">განახლება</button></div>
+    <div id="publicQuizzes" class="grid"><p class="muted">იტვირთება...</p></div>
+  </section>
 
-    <!-- CS2 UPGRADER -->
-    <div class="game">
-      <div>
-        <div class="icon">🔫</div>
-        <h2>CS2 UPGRADER</h2>
-        <p>Upgrade, skins, balance და შანსები.</p>
+  <section id="teacher" class="page hidden">
+    <div class="heading"><div><h2>მასწავლებლის სივრცე</h2><p class="muted">შექმენი ანგარიში ან შედი არსებულში.</p></div></div>
+    <div id="authBox" class="panel">
+      <div class="two">
+        <label>ელფოსტა<input id="email" type="email" placeholder="name@example.com"></label>
+        <label>პაროლი<input id="password" type="password" placeholder="მინიმუმ 6 სიმბოლო"></label>
       </div>
-      <button onclick="location.href='./GAME2.html'">PLAY CS2</button>
+      <div class="actions"><button class="primary" onclick="signUp()">რეგისტრაცია</button><button class="light" onclick="signIn()">შესვლა</button></div>
+      <p class="small">მასწავლებლის ანგარიში საჭიროა ქვიზების შესაქმნელად და შედეგების სანახავად.</p>
     </div>
-
-    <!-- RIVALS -->
-    <div class="game">
-      <div>
-        <div class="icon">🔫</div>
-        <h2>RIVALS</h2>
-        <p>Shooting სტილის თამაში.</p>
+    <div id="teacherArea" class="hidden">
+      <div class="panel">
+        <div class="heading"><h3>ახალი ქვიზი</h3><button class="light" onclick="signOut()">გასვლა</button></div>
+        <div class="two">
+          <label>ქვიზის დასახელება<input id="title" placeholder="მაგ. საქართველოს ისტორია"></label>
+          <label>საგანი<input id="subject" placeholder="მაგ. ისტორია"></label>
+        </div>
+        <div class="two">
+          <label>აღწერა<input id="description" placeholder="მოკლე აღწერა"></label>
+          <label>დრო თითო კითხვაზე (წამი)<input id="timeLimit" type="number" min="0" value="30"></label>
+        </div>
+        <label>სირთულე<select id="level"><option>საშუალო</option><option>მარტივი</option><option>რთული</option></select></label>
+        <div class="heading"><h3>კითხვები</h3><button class="light" onclick="addQuestion()">＋ კითხვის დამატება</button></div>
+        <div id="questionEditor"></div>
+        <button class="primary" onclick="saveQuiz()">ქვიზის შენახვა</button>
       </div>
-      <button onclick="location.href='./GAME4.html'">PLAY NOW</button>
+      <div class="heading"><h3>ჩემი ქვიზები და შედეგები</h3><button class="light" onclick="loadTeacherQuizzes()">განახლება</button></div>
+      <div id="myQuizzes" class="grid"></div>
+      <div class="panel"><h3>მოსწავლეების შედეგები</h3><div id="teacherResults" class="muted">აირჩიე ქვიზი შედეგების სანახავად.</div></div>
     </div>
+  </section>
 
-    <!-- CAR BUILDER -->
-    <div class="game">
-      <div>
-        <div class="icon">🏎️</div>
-        <h2>CAR BUILDER</h2>
-        <p>ააწყვე საკუთარი მანქანა და აირჩიე ნაწილები.</p>
-      </div>
-      <button onclick="location.href='./car.html'">PLAY CAR BUILDER</button>
+  <section id="student" class="page hidden">
+    <div class="heading"><div><h2>ქვიზის თამაში</h2><p class="muted">აირჩიე გამოქვეყნებული ქვიზი და შეიყვანე სახელი.</p></div></div>
+    <div class="panel">
+      <label>მოსწავლის სახელი<input id="studentName" placeholder="შენი სახელი"></label>
+      <label>ქვიზი<select id="quizSelect"></select></label>
+      <button class="primary" onclick="startQuiz()">თამაშის დაწყება →</button>
     </div>
-
-    <!-- PC BUILDER - NEW GAME -->
-    <div class="game">
-      <div>
-        <div class="icon">🖥️</div>
-        <h2>PC BUILDER</h2>
-        <p>ააწყვე საკუთარი Gaming PC, შეარჩიე ნაწილები და შექმენი შენი კომპიუტერი!</p>
-      </div>
-      <button onclick="location.href='./pc%20builder.html'">PLAY PC BUILDER</button>
-    </div>
-
-    <!-- X VS 0 -->
-    <div class="game">
-      <div>
-        <div class="icon">❌⭕</div>
-        <h2>X VS 0</h2>
-        <p>ითამაშე X და 0 — დაამარცხე მოწინააღმდეგე!</p>
-      </div>
-      <button onclick="location.href='./GAME6.html'">PLAY NOW</button>
-    </div>
-
-    <!-- MINECRAFT -->
-    <div class="game">
-      <div>
-        <div class="icon">⛏️</div>
-        <h2>MINECRAFT</h2>
-        <p>ააშენე, გამოიკვლიე სამყარო და დაიწყე თავგადასავალი!</p>
-      </div>
-      <button onclick="window.location.href='./minecraft'">
-        PLAY MINECRAFT
-      </button>
-    </div>
-
-  </div>
-
-  <div class="footer">GAMEXO • Your games hub</div>
-
-</div>
-
-<div class="creator-credit">by TEMX</div>
-
+    <div id="game" class="panel hidden"></div>
+    <div id="finish" class="panel hidden"></div>
+  </section>
+  <div id="toast" class="toast hidden"></div>
+</main>
+<footer>QuizLab · ონლაინ ქვიზების პლატფორმა</footer>
 </body>
 </html>
