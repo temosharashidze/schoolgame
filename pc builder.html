@@ -1,358 +1,120 @@
-
 <!DOCTYPE html>
 <html lang="ka">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PC Forge Simulator</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuizLab — სასკოლო ქვიზები</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#090e18;color:#edf4ff;font-family:Arial,sans-serif}
-header{padding:20px 5%;background:#101827;border-bottom:1px solid #28364b;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:23px;font-weight:900}.logo span{color:#46e6a0}
-header small{color:#46e6a0}
-main{max-width:1200px;margin:auto;padding:25px 16px}
-h1{font-size:clamp(27px,4vw,42px);margin-bottom:8px}
-p{color:#98a9c2;line-height:1.6}
-.hero{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}
-.budget{padding:17px 22px;background:#111c2b;border:1px solid #2c3c52;border-radius:14px;min-width:170px}
-.budget strong{display:block;color:#46e6a0;font-size:28px;margin-top:7px}
-.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.panel{background:#101722;border:1px solid #28364b;border-radius:17px;overflow:hidden}
-.heading{padding:17px 20px;border-bottom:1px solid #28364b;font-weight:bold}
-.stage{padding:20px;background:radial-gradient(ellipse,#1c3550,#0d1420);min-height:350px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.case{position:relative;width:245px;height:290px;flex-shrink:0;background:linear-gradient(130deg,#344357,#111722 65%);border:3px solid #52657c;border-radius:13px;padding:13px;box-shadow:15px 20px 40px #0008;transition:.4s}
-.glass{height:100%;position:relative;border:1px solid #5b779577;background:#0a121de8;border-radius:5px;overflow:hidden}
-.board{position:absolute;left:13px;top:20px;width:145px;height:205px;background:#17312e;border:2px solid #31534b;transition:.3s}
-.cpu{position:absolute;top:25px;left:20px;width:53px;height:53px;background:#8296a9;border:4px solid #516a80;display:grid;place-items:center;color:#101722;font-size:10px;font-weight:bold;box-shadow:0 0 13px var(--rgb);transition:.3s;z-index:2}
-.ram{position:absolute;top:26px;left:83px;width:7px;height:80px;background:var(--rgb);box-shadow:0 0 10px var(--rgb);transition:.3s}
-.gpu{position:absolute;top:123px;left:5px;width:145px;height:48px;background:#283b50;border:2px solid #71849a;border-radius:5px;display:flex;align-items:center;justify-content:space-evenly;gap:3px;transition:width .35s,height .35s,background .35s;z-index:3}
-.fan{width:32px;height:32px;flex:0 0 32px;border:3px solid var(--rgb);border-radius:50%;background:repeating-conic-gradient(#607187 0deg 25deg,#192536 25deg 50deg);animation:spin 2s linear infinite;transition:.3s}
-@keyframes spin{to{transform:rotate(360deg)}}
-.ssd{position:absolute;bottom:20px;left:15px;width:50px;height:13px;background:#237f6c;border:1px solid var(--rgb);transition:.3s}
-.psu{position:absolute;bottom:13px;right:10px;width:52px;height:30px;background:repeating-linear-gradient(0deg,#202b3b,#202b3b 3px,#526177 4px);transition:.3s}
-.led{position:absolute;bottom:7px;left:0;width:100%;height:3px;background:var(--rgb);box-shadow:0 0 15px var(--rgb)}
-.off .led{opacity:.05}
-.off .fan{animation:none;border-color:#435064}
-.off .cpu{box-shadow:none;background:#46515d}
-.case.tier-1{box-shadow:0 0 12px #46e6a033,15px 20px 40px #0008}
-.case.tier-2{box-shadow:0 0 20px var(--rgb),15px 20px 40px #0008}
-.case.tier-3{box-shadow:0 0 32px var(--rgb),15px 20px 40px #0008;border-color:var(--rgb)}
-.case.powered .fan{animation-duration:1s}
-.case.powered .gpu{box-shadow:0 0 15px var(--rgb)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px}
-.stat{background:#151f2e;padding:12px 5px;border-radius:10px;text-align:center}
-.stat small{display:block;color:#93a5bd;font-size:11px}
-.stat strong{display:block;font-size:19px;margin-top:7px}
-.parts{padding:12px;display:grid;gap:10px}
-.part{padding:13px;background:#151f2e;border:1px solid #293950;border-radius:11px}
-.part-top{display:flex;gap:10px;align-items:center}
-.icon{font-size:25px}
-.part-name{font-weight:bold;font-size:14px}
-.part-info{font-size:12px;color:#91a4be;margin-top:5px}
-select{width:100%;margin-top:10px;padding:10px;background:#0a1220;color:white;border:1px solid #34475f;border-radius:8px}
-button{cursor:pointer;font-weight:bold;border-radius:9px;padding:13px;border:0}
-.primary{width:100%;background:#46e6a0;color:#06271a}
-.secondary{width:100%;background:#202d40;color:#e5efff;border:1px solid #34455e}
-.actions{padding:14px;display:grid;gap:9px}
-.message{margin:0 14px 14px;padding:13px;border:1px solid #34455e;border-radius:9px;font-size:13px;line-height:1.6;color:#c0cee0}
-.good{border-color:#46e6a0;color:#7ff0b9}
-.bad{border-color:#ff697f;color:#ff9baa}
-.rgb{display:flex;align-items:center;justify-content:space-between;padding:13px 17px;border-top:1px solid #28364b;color:#b5c4d9;font-size:13px}
-input[type=color]{width:40px;height:30px;background:none;border:0;cursor:pointer}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.hero{align-items:stretch;flex-direction:column}.budget{width:100%}}
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#172033;--muted:#68738a;--line:#e4e9f2;--primary:#5b5ce2;--primary2:#7778f0;--green:#15966b;--red:#d94b5b;--shadow:0 14px 40px #25345a12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 16px;font-weight:700;transition:.18s}button:hover{transform:translateY(-1px)}.primary{background:var(--primary);color:white}.soft{background:#eeeeff;color:var(--primary)}.plain{background:#f2f4f8;color:var(--ink)}.danger{background:#fff0f1;color:var(--red)}.wrap{max-width:1120px;margin:auto;padding:24px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:11px;font-size:22px;font-weight:850}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#595be1,#9293ff);display:grid;place-items:center;color:white;font-size:22px}.tag{font-size:12px;color:var(--muted);background:#fff;padding:7px 11px;border:1px solid var(--line);border-radius:30px}.hero{background:linear-gradient(120deg,#20234c,#4447a8 65%,#7778ef);color:white;border-radius:26px;padding:32px;display:flex;justify-content:space-between;align-items:center;gap:20px;box-shadow:var(--shadow)}.hero h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:0 0 10px}.hero p{color:#e0e2ff;margin:0;max-width:580px}.heroicon{font-size:74px;opacity:.9}.tabs{display:flex;gap:8px;margin:24px 0;flex-wrap:wrap}.tab{background:#fff;color:var(--muted);border:1px solid var(--line)}.tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:20px;box-shadow:var(--shadow)}.card h3{margin:12px 0 5px}.card p{margin:0;color:var(--muted);font-size:14px}.emoji{font-size:32px}.meta{display:flex;gap:12px;color:var(--muted);font-size:12px;margin:15px 0}.card button{width:100%}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0 14px}.sectionhead h2{margin:0}.muted{color:var(--muted)}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field label{font-weight:700;font-size:13px}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:white;color:var(--ink);outline:none}.field input:focus,.field textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px #5b5ce21a}.field textarea{min-height:78px;resize:vertical}.row{display:flex;gap:12px;align-items:center}.row>*{flex:1}.questionbox{padding:17px;border:1px solid var(--line);border-radius:15px;margin:14px 0;background:#fcfcff}.questionbox h3{font-size:15px;margin:0 0 10px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:9px}.answer{background:#f4f5fb;border:1px solid #e7e9f2;text-align:left;padding:14px;border-radius:12px;color:var(--ink)}.answer:hover{border-color:var(--primary);background:#f0f0ff}.answer.correct{background:#e9f8f1;border-color:#7bd0aa;color:#08734e}.answer.wrong{background:#fff0f1;border-color:#ee9ba4;color:#b52e3d}.progress{height:8px;background:#e9ebf5;border-radius:20px;overflow:hidden;margin:16px 0}.progress span{display:block;height:100%;background:var(--primary);width:0;transition:.25s}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.stat{background:#f7f8fc;border-radius:13px;padding:14px}.stat strong{display:block;font-size:23px}.hidden{display:none!important}.empty{text-align:center;padding:38px 15px;color:var(--muted)}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1c2340;color:white;padding:12px 18px;border-radius:12px;box-shadow:var(--shadow);z-index:10}.small{font-size:12px;color:var(--muted)}.badge{display:inline-block;background:#eeeeff;color:#5556c8;padding:4px 9px;border-radius:30px;font-size:12px;font-weight:700}.leader{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line)}.leader:last-child{border:0}
+@media(max-width:760px){.wrap{padding:15px}.grid{grid-template-columns:1fr}.hero{padding:24px}.heroicon{display:none}.row{flex-direction:column;align-items:stretch}.answers{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.top{align-items:flex-start}.tag{display:none}}
 </style>
 </head>
 <body>
-<header>
-  <div class="logo">PC<span>FORGE</span></div>
-  <small>● BUILD SIMULATOR</small>
-</header>
-<main>
-  <div class="hero">
-    <div>
-      <h1>ააწყვე შენი PC. 🖥️</h1>
-      <p>შეარჩიე ნაწილები, დაიცავი ბიუჯეტი და ჩართე შენი აწყობილი კომპიუტერი.</p>
-    </div>
-    <div class="budget">
-      <small>დარჩენილი ბიუჯეტი</small>
-      <strong id="budget">$2,000</strong>
-      <small>საწყისი ბიუჯეტი: $2,000</small>
-    </div>
-  </div>
-
-  <div class="layout">
-    <section class="panel">
-      <div class="heading">🖥️ შენი კომპიუტერი</div>
-      <div class="stage">
-        <div class="case off" id="case">
-          <div class="glass">
-            <div class="board" id="board">
-              <div class="cpu" id="cpuVisual">CPU</div>
-              <div id="ramVisual"></div>
-            </div>
-            <div class="gpu" id="gpuVisual">
-              <div class="fan"></div><div class="fan"></div>
-            </div>
-            <div class="ssd" id="ssdVisual"></div>
-            <div class="psu" id="psuVisual"></div>
-            <div class="led"></div>
-          </div>
-        </div>
-      </div>
-      <div class="stats">
-        <div class="stat"><small>ქულა</small><strong id="score">0</strong></div>
-        <div class="stat"><small>მოხმარება</small><strong id="watts">0 W</strong></div>
-        <div class="stat"><small>ნაწილები</small><strong id="count">0/6</strong></div>
-      </div>
-      <div class="rgb">
-        RGB განათება
-        <input id="color" type="color" value="#46e6a0">
-      </div>
-      <div class="message" id="message">აირჩიე ნაწილები და დაიწყე აწყობა!</div>
-      <div class="actions">
-        <button class="primary" onclick="testPC()">⚡ ჩართე კომპიუტერი</button>
-        <button class="secondary" onclick="resetPC()">↻ თავიდან აწყობა</button>
-      </div>
-    </section>
-
-    <section class="panel">
-      <div class="heading">🧩 აირჩიე კომპონენტები</div>
-      <div class="parts" id="parts"></div>
-    </section>
-  </div>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="logo">Q</div> QuizLab <span class="badge">სკოლისთვის</span></div><span class="tag">სწავლა • თამაში • ცოდნა</span></header>
+<section class="hero"><div><h1>ცოდნა თამაშად აქციე.</h1><p>შექმენი საინტერესო ქვიზები, შეამოწმე ცოდნა და დააგროვე ქულები. მარტივი სივრცე მასწავლებლებისა და მოსწავლეებისთვის.</p></div><div class="heroicon">✦</div></section>
+<nav class="tabs">
+<button class="tab active" data-tab="home">მთავარი</button><button class="tab" data-tab="create">ქვიზის შექმნა</button><button class="tab" data-tab="join">ქვიზის თამაში</button><button class="tab" data-tab="results">შედეგები</button><button class="tab" data-tab="games">🎮 თამაშები</button>
+</nav>
+<main id="home">
+<div class="sectionhead"><h2>ქვიზების ბიბლიოთეკა</h2><button class="primary" onclick="showTab('create')">＋ ახალი ქვიზი</button></div>
+<div id="quizGrid" class="grid"></div>
+<div class="sectionhead"><h2>როგორ მუშაობს?</h2></div>
+<div class="grid">
+<div class="card"><div class="emoji">🧑‍🏫</div><h3>მასწავლებელი</h3><p>შექმენი ქვიზი, დაამატე კითხვები და მონიშნე სწორი პასუხები.</p></div>
+<div class="card"><div class="emoji">🎮</div><h3>მოსწავლე</h3><p>აირჩიე ქვიზი, შეიყვანე სახელი და უპასუხე კითხვებს.</p></div>
+<div class="card"><div class="emoji">🏆</div><h3>შედეგები</h3><p>ნახე ქულა, სისწორის პროცენტი და შენახული შედეგები.</p></div>
+</div>
 </main>
+<main id="create" class="hidden">
+<div class="sectionhead"><h2>ქვიზის კონსტრუქტორი</h2><span class="badge">მასწავლებლის სივრცე</span></div>
+<div class="panel">
+<div class="row"><div class="field"><label>ქვიზის დასახელება</label><input id="quizTitle" placeholder="მაგ. საქართველოს ისტორია"></div><div class="field"><label>საგანი / კატეგორია</label><input id="quizSubject" placeholder="მაგ. ისტორია"></div></div>
+<div class="field"><label>მოკლე აღწერა</label><input id="quizDesc" placeholder="რას შეეხება ეს ქვიზი?"></div>
+<div class="row"><div class="field"><label>დრო თითო კითხვაზე (წამი)</label><input id="quizTime" type="number" min="0" value="30"></div><div class="field"><label>სირთულე</label><select id="quizLevel"><option>საშუალო</option><option>მარტივი</option><option>რთული</option></select></div></div>
+<div class="sectionhead"><h3>კითხვები</h3><button class="soft" onclick="addQuestion()">＋ კითხვის დამატება</button></div>
+<div id="questionEditor"></div>
+<div class="row"><button class="primary" onclick="saveQuiz()">ქვიზის შენახვა</button><button class="plain" onclick="resetEditor()">გასუფთავება</button></div>
+<p class="small">რჩევა: თითოეულ კითხვას უნდა ჰქონდეს ოთხი პასუხი და ერთი მონიშნული სწორი პასუხი.</p>
+</div>
+</main>
+<main id="join" class="hidden">
+<div class="sectionhead"><h2>ქვიზის თამაში</h2><span class="badge">მოსწავლის სივრცე</span></div>
+<div id="joinStart" class="panel">
+<div class="field"><label>მოსწავლის სახელი</label><input id="studentName" placeholder="შეიყვანე სახელი"></div>
+<div class="field"><label>აირჩიე ქვიზი</label><select id="playQuiz"></select></div>
+<button class="primary" onclick="startQuiz()">თამაშის დაწყება →</button>
+<p class="small">თუ მასწავლებელმა გამოგიგზავნა ქვიზის ფაილი, გამოიყენე „ქვიზის იმპორტი“ მთავარ გვერდზე.</p>
+</div>
+<div id="game" class="panel hidden"></div>
+<div id="finish" class="panel hidden"></div>
+</main>
+<main id="games" class="hidden">
+<div class="sectionhead"><h2>🎮 თამაშების ბიბლიოთეკა</h2><span class="badge">თამაშები</span></div>
+<p class="muted">აირჩიე თამაში და ის ახალ ჩანართში გაიხსნება.</p>
+<div class="grid" id="gamesGrid"></div>
+</main>
+<main id="results" class="hidden">
+<div class="sectionhead"><h2>Үр дүн — შედეგები</h2><button class="danger" onclick="clearResults()">შედეგების წაშლა</button></div>
+<div id="resultsList" class="panel"></div>
+</main>
+<div class="sectionhead"><h2>ქვიზების მართვა</h2><div class="row" style="max-width:430px"><button class="soft" onclick="exportAll()">ქვიზების ექსპორტი</button><button class="plain" onclick="document.getElementById('importFile').click()">ქვიზის იმპორტი</button><input id="importFile" type="file" accept=".json,application/json" class="hidden"></div></div>
+<p class="small">მონაცემები ინახება ამ ბრაუზერში. სხვადასხვა მოწყობილობაზე გასაზიარებლად გამოიყენე ექსპორტი/იმპორტი.</p>
+</div>
+<div id="toast" class="toast hidden"></div>
 <script>
-const budgetLimit=2000;
-const components=[
-{id:"cpu",name:"პროცესორი",icon:"🧠",options:[
-{name:"Ryzen 5 5600",info:"6 ბირთვი · AM4",price:130,score:22,w:65,socket:"AM4"},
-{name:"Ryzen 7 7800X3D",info:"8 ბირთვი · AM5",price:350,score:45,w:120,socket:"AM5"},
-{name:"Intel Core i9-14900K",info:"24 ბირთვი · LGA1700",price:500,score:48,w:253,socket:"LGA1700"}]},
-{id:"mb",name:"დედაპლატა",icon:"🔌",options:[
-{name:"B450 Gaming",info:"AM4 · DDR4",price:90,score:5,w:35,socket:"AM4",ram:"DDR4"},
-{name:"B650 Gaming",info:"AM5 · DDR5",price:180,score:10,w:45,socket:"AM5",ram:"DDR5"},
-{name:"Z790 Pro",info:"LGA1700 · DDR5",price:230,score:12,w:55,socket:"LGA1700",ram:"DDR5"}]},
-{id:"gpu",name:"ვიდეოკარტა",icon:"🎮",options:[
-{name:"RTX 4060",info:"8 GB · Gaming",price:300,score:28,w:115},
-{name:"RTX 4070 SUPER",info:"12 GB · High-end",price:600,score:48,w:220},
-{name:"RTX 4090",info:"24 GB · Ultra",price:1100,score:75,w:450}]},
-{id:"ram",name:"RAM მეხსიერება",icon:"💾",options:[
-{name:"16 GB DDR4",info:"2 × 8 GB",price:40,score:5,w:8,ram:"DDR4"},
-{name:"32 GB DDR5",info:"2 × 16 GB",price:90,score:10,w:10,ram:"DDR5"},
-{name:"64 GB DDR5",info:"2 × 32 GB",price:170,score:13,w:12,ram:"DDR5"}]},
-{id:"ssd",name:"SSD დისკი",icon:"💿",options:[
-{name:"500 GB NVMe",info:"სწრაფი SSD",price:35,score:3,w:5},
-{name:"1 TB NVMe",info:"PCIe 4.0",price:65,score:5,w:6},
-{name:"2 TB NVMe",info:"High-speed",price:120,score:7,w:8}]},
-{id:"psu",name:"კვების ბლოკი",icon:"⚡",options:[
-{name:"550W Bronze",info:"550 W",price:55,score:1,w:0,capacity:550},
-{name:"750W Gold",info:"750 W",price:100,score:2,w:0,capacity:750},
-{name:"1000W Platinum",info:"1000 W",price:180,score:3,w:0,capacity:1000}]}
+const KEY='quizlab_quizzes_v1', RKEY='quizlab_results_v1';
+let quizzes=JSON.parse(localStorage.getItem(KEY)||'null')||[
+{id:'demo1',title:'ზოგადი ცოდნა',subject:'ზოგადი',desc:'საინტერესო კითხვები სხვადასხვა თემაზე.',time:30,level:'საშუალო',questions:[
+{q:'რომელია საქართველოს დედაქალაქი?',a:['ქუთაისი','თბილისი','ბათუმი','თელავი'],correct:1},
+{q:'რამდენი დღეა ნაკიან წელიწადში?',a:['364','365','366','367'],correct:2},
+{q:'რომელი პლანეტაა ცნობილი როგორც წითელი პლანეტა?',a:['ვენერა','იუპიტერი','მარსი','სატურნი'],correct:2},
+{q:'რომელია წყლის ქიმიური ფორმულა?',a:['CO₂','H₂O','O₂','NaCl'],correct:1}
+]},
+{id:'demo2',title:'მათემატიკის გამოწვევა',subject:'მათემატიკა',desc:'მოკლე სავარჯიშო არითმეტიკაში.',time:25,level:'მარტივი',questions:[
+{q:'რამდენია 12 × 8?',a:['86','92','96','108'],correct:2},
+{q:'რამდენია 144-ის კვადრატული ფესვი?',a:['10','11','12','14'],correct:2},
+{q:'რომელია 1/2-ის ტოლი ათწილადი?',a:['0.2','0.25','0.5','1.2'],correct:2}
+]}];
+let results=JSON.parse(localStorage.getItem(RKEY)||'[]'), editCount=0, active=null, index=0, score=0, chosen=false, timer=null, seconds=0;
+function persist(){localStorage.setItem(KEY,JSON.stringify(quizzes));localStorage.setItem(RKEY,JSON.stringify(results))}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),2300)}
+// თამაშების სია: ახალი თამაშის დასამატებლად დაამატე ობიექტი ამ მასივში.
+// შეცვალე title, description, icon და url შენთვის სასურველი თამაშის მონაცემებით.
+const games = [
+  {title:'2048', description:'რიცხვების თავსატეხი — შეაერთე ერთნაირი ფილები.', icon:'🔢', url:'https://play2048.co/'},
+  {title:'ჭადრაკი', description:'ითამაშე ჭადრაკი ონლაინ.', icon:'♟️', url:'https://lichess.org/'},
+  {title:'სიტყვების თამაში', description:'გამოცადე სიტყვების გამოცნობის უნარი.', icon:'🔤', url:'https://wordlegame.org/'}
 ];
-
-let chosen={};
-let powered=false;
-let rgb="#46e6a0";
-
-function item(id){
- if(chosen[id]===undefined)return null;
- return components.find(c=>c.id===id).options[chosen[id]];
+function renderGames(){
+  const grid=document.getElementById('gamesGrid');
+  grid.innerHTML='';
+  games.forEach(game=>{
+    const card=document.createElement('div');
+    card.className='card';
+    card.innerHTML=`<div class="emoji">${game.icon}</div><h3>${esc(game.title)}</h3><p>${esc(game.description)}</p><div style="margin-top:16px"><button class="primary" type="button">თამაშის გახსნა →</button></div>`;
+    card.querySelector('button').onclick=()=>window.open(game.url,'_blank','noopener,noreferrer');
+    grid.appendChild(card);
+  });
 }
-function cost(){
- return Object.keys(chosen).reduce((s,id)=>s+item(id).price,0);
-}
-function usedPower(){
- return Object.keys(chosen).reduce((s,id)=>s+item(id).w,0);
-}
-function score(){
- return Object.keys(chosen).reduce((s,id)=>s+item(id).score,0);
-}
-function compatibility(){
- const errors=[];
- const cpu=item("cpu"),mb=item("mb"),ram=item("ram"),gpu=item("gpu"),psu=item("psu");
- if(cpu&&mb&&cpu.socket!==mb.socket)errors.push("პროცესორი და დედაპლატა შეუთავსებელია.");
- if(ram&&mb&&ram.ram!==mb.ram)errors.push("RAM დედაპლატას არ შეესაბამება.");
- if(psu&&gpu&&psu.capacity<usedPower()*1.2)errors.push("კვების ბლოკი სუსტია ამ კონფიგურაციისთვის.");
- if(cost()>budgetLimit)errors.push("ბიუჯეტი გადაჭარბებულია.");
- return errors;
-}
-
-function renderParts(){
- document.getElementById("parts").innerHTML=components.map(c=>{
-  const selected=chosen[c.id];
-  const current=item(c.id);
-  const options=c.options.map((o,i)=>{
-   const projected=cost()-(current?current.price:0)+o.price;
-   return `<option value="${i}" ${selected===i?"selected":""} ${projected>budgetLimit&&selected!==i?"disabled":""}>${o.name} — $${o.price}</option>`;
-  }).join("");
-  return `<div class="part">
-    <div class="part-top"><div class="icon">${c.icon}</div><div>
-      <div class="part-name">${c.name}</div>
-      <div class="part-info">${current?current.name+" · "+current.info:"აირჩიე კომპონენტი"}</div>
-    </div></div>
-    <select aria-label="${c.name}" onchange="choose('${c.id}',this.value)">
-      <option value="" disabled ${selected===undefined?"selected":""}>აირჩიე ნაწილი...</option>${options}
-    </select>
-  </div>`;
- }).join("");
-}
-
-function message(text,type=""){
- const el=document.getElementById("message");
- el.textContent=text;
- el.className="message "+type;
-}
-
-function choose(id,value){
- if(value==="")return;
- const index=Number(value);
- const old=item(id);
- const next=components.find(c=>c.id===id).options[index];
- const nextCost=cost()-(old?old.price:0)+next.price;
-
- if(nextCost>budgetLimit){
-  message("❌ ბიუჯეტი არ არის საკმარისი!","bad");
-  renderParts();
-  return;
- }
-
- const previous=chosen[id];
- chosen[id]=index;
- const errors=compatibility();
-
- if(errors.some(e=>e.includes("პროცესორი და დედაპლატა"))||
-    errors.some(e=>e.includes("RAM დედაპლატას"))){
-  if(previous===undefined)delete chosen[id];
-  else chosen[id]=previous;
-  message("❌ "+errors.find(e=>e.includes("შეუთავსებელია")||e.includes("RAM დედაპლატას")),"bad");
-  render();
-  return;
- }
-
- powered=false;
- message(errors.length?"⚠️ "+errors.join(" "):"✅ "+next.name+" დაყენებულია!",errors.length?"bad":"good");
- render();
-}
-
-function renderVisuals(){
- const cpu=item("cpu");
- const gpu=item("gpu");
- const ram=item("ram");
- const mb=item("mb");
- const ssd=item("ssd");
- const psu=item("psu");
- const pc=document.getElementById("case");
- const cpuEl=document.getElementById("cpuVisual");
- const gpuEl=document.getElementById("gpuVisual");
-
- // CPU: მოდელის მიხედვით ჩიპის ზომა და წარწერა
- cpuEl.textContent=cpu
-  ?cpu.name.includes("7800X3D")?"R7 X3D"
-  :cpu.name.includes("14900K")?"CORE i9":"RYZEN 5"
-  :"CPU";
- cpuEl.style.width=cpu&&cpu.score>=45?"65px":"53px";
- cpuEl.style.height=cpu&&cpu.score>=45?"60px":"53px";
- cpuEl.style.fontSize=cpu&&cpu.score>=45?"9px":"10px";
- cpuEl.style.background=cpu&&cpu.score>=45?rgb:"#8296a9";
- cpuEl.style.boxShadow=cpu?`0 0 15px ${rgb}`:"none";
-
- // GPU: სხვადასხვა ზომა და ქულერების რაოდენობა
- let fanCount=2;
- if(gpu&&gpu.score>=45)fanCount=3;
- const gpuWidth=gpu&&gpu.score>=70?178:gpu&&gpu.score>=45?165:145;
- const gpuHeight=gpu&&gpu.score>=70?62:gpu&&gpu.score>=45?55:48;
- gpuEl.style.width=gpu?gpuWidth+"px":"145px";
- gpuEl.style.height=gpu?gpuHeight+"px":"48px";
- gpuEl.style.top=gpu&&gpu.score>=70?"115px":"123px";
- gpuEl.style.background=gpu&&gpu.score>=70?"#4a3858":gpu&&gpu.score>=45?"#30475d":"#283b50";
- gpuEl.style.borderColor=gpu&&gpu.score>=70?rgb:"#71849a";
- gpuEl.innerHTML=Array.from({length:gpu?fanCount:2},()=>'<div class="fan"></div>').join("");
- gpuEl.querySelectorAll(".fan").forEach(f=>{
-   const size=gpu&&gpu.score>=70?35:gpu&&gpu.score>=45?30:32;
-   f.style.width=size+"px";
-   f.style.height=size+"px";
-   f.style.flexBasis=size+"px";
-   f.style.borderColor=rgb;
- });
-
- // RAM: DDR4 და DDR5 მოდულების ვიზუალი
- const ramVisual=document.getElementById("ramVisual");
- ramVisual.innerHTML="";
- const ramCount=ram&&ram.name.startsWith("64 GB")?4:ram?2:0;
- for(let i=0;i<ramCount;i++){
-   const stick=document.createElement("div");
-   stick.style.cssText=`position:absolute;top:${25+(i%2)*5}px;left:${80+i*12}px;width:8px;height:${ram.name.startsWith("64 GB")?92:ram.name.startsWith("32 GB")?82:65}px;background:${ram.ram==="DDR5"?rgb:"#3c897b"};border:1px solid #9ffff0;box-shadow:0 0 8px ${rgb};transition:.3s`;
-   ramVisual.appendChild(stick);
- }
-
- // დედაპლატა
- document.getElementById("board").style.background=mb&&mb.ram==="DDR5"?"#17463d":"#17312e";
- document.getElementById("board").style.borderColor=mb&&mb.ram==="DDR5"?rgb:"#31534b";
-
- // SSD: ტევადობის მიხედვით იცვლება სიგრძე
- const ssdEl=document.getElementById("ssdVisual");
- ssdEl.style.width=ssd&&ssd.name.startsWith("2 TB")?"80px":ssd&&ssd.name.startsWith("1 TB")?"65px":"50px";
- ssdEl.style.background=ssd?rgb:"#237f6c";
- ssdEl.style.boxShadow=ssd?`0 0 8px ${rgb}`:"none";
-
- // PSU: სიმძლავრის მიხედვით ზომა
- const psuEl=document.getElementById("psuVisual");
- psuEl.style.width=psu&&psu.capacity>=1000?"64px":psu&&psu.capacity>=750?"58px":"52px";
- psuEl.style.background=psu&&psu.capacity>=1000
-  ?"repeating-linear-gradient(0deg,#27394b,#27394b 3px,#46e6a0 4px)"
-  :"repeating-linear-gradient(0deg,#202b3b,#202b3b 3px,#526177 4px)";
-
- // კომპიუტერის დონე: ქულების მიხედვით
- const tier=score()>=90?3:score()>=60?2:score()>=30?1:0;
- pc.classList.remove("tier-1","tier-2","tier-3");
- if(tier)pc.classList.add("tier-"+tier);
- pc.classList.toggle("powered",powered);
-}
-
-function render(){
- document.getElementById("budget").textContent="$"+(budgetLimit-cost()).toLocaleString("en-US");
- document.getElementById("score").textContent=score();
- document.getElementById("watts").textContent=usedPower()+" W";
- document.getElementById("count").textContent=Object.keys(chosen).length+"/6";
- document.getElementById("case").classList.toggle("off",!powered);
- document.documentElement.style.setProperty("--rgb",rgb);
- renderParts();
- renderVisuals();
-}
-
-function testPC(){
- if(components.some(c=>chosen[c.id]===undefined)){
-  message("❌ ჯერ ყველა კომპონენტი აირჩიე!","bad");
-  return;
- }
- const errors=compatibility();
- if(errors.length){
-  message("❌ ტესტი ვერ გაიარა: "+errors.join(" "),"bad");
-  return;
- }
- powered=true;
- render();
- let rank="საწყისი დონის PC";
- if(score()>=90)rank="ულტრა Gaming PC";
- else if(score()>=65)rank="ძლიერი Gaming PC";
- else if(score()>=40)rank="კარგი Gaming PC";
- message("🚀 კომპიუტერი ჩაირთო! "+rank+" · "+score()+" ქულა · ღირებულება $"+cost()+".","good");
-}
-
-function resetPC(){
- chosen={};
- powered=false;
- render();
- message("🔧 ახალი აწყობა დაიწყო. აირჩიე კომპონენტები!");
-}
-
-document.getElementById("color").addEventListener("input",e=>{
- rgb=e.target.value;
- render();
-});
-
-render();
+function showTab(id){document.querySelectorAll('main').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='home')renderHome();if(id==='join')renderSelect();if(id==='results')renderResults();if(id==='games')renderGames();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+function renderHome(){let g=document.getElementById('quizGrid');g.innerHTML='';if(!quizzes.length){g.innerHTML='<div class="empty">ჯერ ქვიზები არ არის. შექმენი პირველი ქვიზი!</div>';return}quizzes.forEach(q=>{let c=document.createElement('div');c.className='card';c.innerHTML=`<div class="emoji">📚</div><span class="badge">${esc(q.subject||'სხვა')}</span><h3>${esc(q.title)}</h3><p>${esc(q.desc||'ქვიზი ცოდნის შესამოწმებლად.')}</p><div class="meta"><span>❓ ${q.questions.length} კითხვა</span><span>⏱ ${q.time||0} წმ.</span><span>${esc(q.level||'')}</span></div><button class="primary">თამაშის დაწყება</button><div class="row" style="margin-top:8px"><button class="plain">ექსპორტი</button><button class="danger">წაშლა</button></div>`;c.querySelector('.primary').onclick=()=>{document.getElementById('playQuiz').value=q.id;showTab('join')};c.querySelectorAll('button')[1].onclick=()=>download(q.title+'.json',JSON.stringify(q,null,2));c.querySelectorAll('button')[2].onclick=()=>{if(confirm('ნამდვილად წავშალოთ ეს ქვიზი?')){quizzes=quizzes.filter(x=>x.id!==q.id);persist();renderHome()}};g.appendChild(c)})}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addQuestion(data={q:'',a:['','','',''],correct:0}){editCount++;let d=document.createElement('div');d.className='questionbox';d.dataset.qid=editCount;d.innerHTML=`<div class="sectionhead"><h3>კითხვა ${document.querySelectorAll('#questionEditor .questionbox').length+1}</h3><button class="danger" type="button">წაშლა</button></div><div class="field"><label>კითხვის ტექსტი</label><textarea class="qtext" placeholder="ჩაწერე კითხვა...">${esc(data.q)}</textarea></div><div class="row">${[0,1].map(i=>`<div class="field"><label>პასუხი ${i+1}</label><input class="ans" data-i="${i}" value="${esc(data.a[i]||'')}"></div>`).join('')}</div><div class="row">${[2,3].map(i=>`<div class="field"><label>პასუხი ${i+1}</label><input class="ans" data-i="${i}" value="${esc(data.a[i]||'')}"></div>`).join('')}</div><div class="field"><label>სწორი პასუხი</label><select class="correct">${[0,1,2,3].map(i=>`<option value="${i}" ${data.correct===i?'selected':''}>პასუხი ${i+1}</option>`).join('')}</select></div>`;d.querySelector('.danger').onclick=()=>d.remove();document.getElementById('questionEditor').appendChild(d)}
+function resetEditor(){document.getElementById('quizTitle').value='';document.getElementById('quizSubject').value='';document.getElementById('quizDesc').value='';document.getElementById('questionEditor').innerHTML='';addQuestion();addQuestion();toast('ფორმა გასუფთავდა')}
+function saveQuiz(){let title=document.getElementById('quizTitle').value.trim(),subject=document.getElementById('quizSubject').value.trim(),desc=document.getElementById('quizDesc').value.trim(),boxes=[...document.querySelectorAll('#questionEditor .questionbox')];if(!title){toast('შეიყვანე ქვიზის დასახელება');return}if(!boxes.length){toast('დაამატე მინიმუმ ერთი კითხვა');return}let qs=[];for(let b of boxes){let q=b.querySelector('.qtext').value.trim(),a=[...b.querySelectorAll('.ans')].sort((x,y)=>+x.dataset.i-+y.dataset.i).map(x=>x.value.trim());if(!q||a.some(x=>!x)){toast('შეავსე ყველა კითხვის ტექსტი და ოთხივე პასუხი');return}qs.push({q,a,correct:+b.querySelector('.correct').value})}let quiz={id:'q'+Date.now(),title,subject:subject||'სხვა',desc,time:Math.max(0,+document.getElementById('quizTime').value||0),level:document.getElementById('quizLevel').value,questions:qs};quizzes.unshift(quiz);persist();resetEditor();renderHome();toast('ქვიზი წარმატებით შეინახა!');showTab('home')}
+function renderSelect(){let s=document.getElementById('playQuiz');s.innerHTML=quizzes.map(q=>`<option value="${esc(q.id)}">${esc(q.title)} — ${q.questions.length} კითხვა</option>`).join('');if(!quizzes.length)s.innerHTML='<option>ქვიზები ჯერ არ არის</option>'}
+function startQuiz(){let name=document.getElementById('studentName').value.trim(),q=quizzes.find(x=>x.id===document.getElementById('playQuiz').value);if(!name){toast('შეიყვანე შენი სახელი');return}if(!q){toast('ქვიზი ვერ მოიძებნა');return}active={quiz:q,name};index=0;score=0;document.getElementById('joinStart').classList.add('hidden');document.getElementById('finish').classList.add('hidden');document.getElementById('game').classList.remove('hidden');renderQuestion()}
+function renderQuestion(){clearInterval(timer);chosen=false;let q=active.quiz.questions[index],total=active.quiz.questions.length;seconds=active.quiz.time||0;let el=document.getElementById('game');el.innerHTML=`<div class="row"><span class="badge">${esc(active.quiz.title)}</span><span class="muted" style="text-align:right">კითხვა ${index+1} / ${total}</span></div><div class="progress"><span style="width:${index/total*100}%"></span></div><h2 style="margin:18px 0">${esc(q.q)}</h2>${seconds?`<p class="muted">დარჩენილი დრო: <strong id="clock">${seconds}</strong> წმ.</p>`:''}<div class="answers">${q.a.map((a,i)=>`<button class="answer" data-i="${i}">${['ა','ბ','გ','დ'][i]}. ${esc(a)}</button>`).join('')}</div><p class="small" id="feedback">აირჩიე ერთი პასუხი.</p>`;el.querySelectorAll('.answer').forEach(b=>b.onclick=()=>choose(+b.dataset.i));if(seconds){timer=setInterval(()=>{seconds--;let cl=document.getElementById('clock');if(cl)cl.textContent=seconds;if(seconds<=0){clearInterval(timer);if(!chosen)choose(-1)}},1000)}}
+function choose(i){if(chosen)return;chosen=true;clearInterval(timer);let q=active.quiz.questions[index],buttons=[...document.querySelectorAll('#game .answer')];buttons.forEach((b,j)=>{b.disabled=true;if(j===q.correct)b.classList.add('correct');if(j===i&&i!==q.correct)b.classList.add('wrong')});if(i===q.correct)score++;document.getElementById('feedback').textContent=i===q.correct?'სწორია! +1 ქულა':'სწორი პასუხი მწვანედ არის მონიშნული.';let btn=document.createElement('button');btn.className='primary';btn.style.marginTop='12px';btn.textContent=index===active.quiz.questions.length-1?'შედეგის ნახვა':'შემდეგი კითხვა →';btn.onclick=()=>{index++;if(index<active.quiz.questions.length)renderQuestion();else finishQuiz()};document.getElementById('game').appendChild(btn)}
+function finishQuiz(){clearInterval(timer);let total=active.quiz.questions.length,pct=Math.round(score/total*100);results.unshift({name:active.name,quiz:active.quiz.title,score,total,pct,date:new Date().toLocaleString('ka-GE')});persist();document.getElementById('game').classList.add('hidden');let f=document.getElementById('finish');f.classList.remove('hidden');f.innerHTML=`<div style="text-align:center;padding:18px"><div style="font-size:54px">${pct>=80?'🏆':pct>=50?'⭐':'📘'}</div><h2>ქვიზი დასრულებულია!</h2><p class="muted">${esc(active.name)}, შენი შედეგია</p><div class="stats"><div class="stat"><strong>${score}/${total}</strong><span class="small">ქულა</span></div><div class="stat"><strong>${pct}%</strong><span class="small">სიზუსტე</span></div><div class="stat"><strong>${total-score}</strong><span class="small">შეცდომა</span></div></div><button class="primary" onclick="backToJoin()">თავიდან თამაში</button> <button class="plain" onclick="showTab('home')">მთავარ გვერდზე</button></div>`}
+function backToJoin(){document.getElementById('finish').classList.add('hidden');document.getElementById('joinStart').classList.remove('hidden');renderSelect()}
+function renderResults(){let el=document.getElementById('resultsList');if(!results.length){el.innerHTML='<div class="empty">ჯერ შედეგები არ არის.</div>';return}el.innerHTML=results.map((r,i)=>`<div class="leader"><div><strong>${esc(r.name)}</strong><div class="small">${esc(r.quiz)} · ${esc(r.date)}</div></div><div style="text-align:right"><strong>${r.score}/${r.total}</strong><div class="small">${r.pct}%</div></div></div>`).join('')}
+function clearResults(){if(confirm('ყველა შედეგი წაიშალოს?')){results=[];persist();renderResults()}}
+function download(name,content){let blob=new Blob([content],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name.replace(/[^\wა-ჰ.-]/g,'_');a.click();URL.revokeObjectURL(url)}
+function exportAll(){download('quizlab-quizzes.json',JSON.stringify(quizzes,null,2))}
+document.getElementById('importFile').addEventListener('change',async e=>{let file=e.target.files[0];if(!file)return;try{let data=JSON.parse(await file.text()),arr=Array.isArray(data)?data:[data];if(arr.some(q=>!q.title||!Array.isArray(q.questions)||q.questions.some(x=>!x.q||!Array.isArray(x.a)||x.a.length!==4||!Number.isInteger(x.correct))))throw Error();arr.forEach(q=>{q.id='imp'+Date.now()+Math.random().toString(16).slice(2);quizzes.unshift(q)});persist();renderHome();toast('ქვიზი იმპორტირებულია!')}catch(err){toast('ფაილის ფორმატი არასწორია')}e.target.value=''});
+resetEditor();renderHome();
 </script>
-</body>
-</html>
+</body></html>
